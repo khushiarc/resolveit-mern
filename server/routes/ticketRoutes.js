@@ -29,6 +29,11 @@ const categories = [
 const priorities = ["low", "medium", "high"];
 const statuses = ["open", "in_progress", "resolved", "closed"];
 
+const {
+  addComment,
+  getComments,
+} = require("../controllers/commentController");
+
 // All ticket routes require authentication
 router.use(protect);
 
@@ -125,4 +130,22 @@ router.delete(
   deleteTicket
 );
 
+
+// Add a comment to a ticket
+router.post(
+  "/:id/comments",
+  [
+    body("message")
+      .trim()
+      .isLength({ min: 1, max: 1000 })
+      .withMessage("Comment must be between 1 and 1000 characters"),
+  ],
+  addComment
+);
+
+// Get comments for a ticket
+router.get("/:id/comments", getComments);
+
+
 module.exports = router;
+

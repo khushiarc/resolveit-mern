@@ -8,24 +8,20 @@ const commentSchema = new mongoose.Schema(
       ref: "Ticket",
       required: true,
     },
-
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
     },
-
     message: {
       type: String,
-      required: [true, "Comment cannot be empty"],
+      required: true,
       trim: true,
       minlength: 1,
       maxlength: 1000,
     },
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
 
 commentSchema.index({ ticket: 1, createdAt: 1 });
