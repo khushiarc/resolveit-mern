@@ -11,6 +11,8 @@ import DashboardPage from "./pages/dashboard/DashboardPage";
 
 import TicketListPage from "./pages/tickets/TicketListPage";
 
+import CreateTicketPage from "./pages/tickets/CreateTicketPage";
+
 const PublicOnlyRoute = () => {
   const { user, loading } = useAuth();
 
@@ -55,6 +57,7 @@ function App() {
             path="/tickets/assigned"
             element={<TicketListPage assignedOnly />}
           />
+          <Route path="/tickets/new" element={<CreateTicketPage />} />
         </Route>
       </Route>
 
