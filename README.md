@@ -147,7 +147,10 @@ resolveit/
 │   ├── customer-dashboard.png
 │   ├── create-ticket.png
 │   ├── ticket-details.png
-│   └── agent-dashboard.png
+|   ├── my-tickets.png
+│   |── agent-dashboard.png
+|   ├── agent-ticket-view.png
+|   ├── assigned-agents.png
 │
 ├── .gitignore
 └── README.md
