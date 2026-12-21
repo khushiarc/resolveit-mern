@@ -79,7 +79,7 @@ const Sidebar = ({ mobileOpen, onClose }) => {
             <NavLink
               key={path}
               to={path}
-              end={path === "/dashboard"}
+              end={path === "/dashboard" || path === "/tickets"}
               onClick={onClose}
               className={({ isActive }) =>
                 `sidebar-link ${isActive ? "active" : ""}`

@@ -9,6 +9,8 @@ import Register from "./pages/Register";
 import DashboardLayout from "./components/layout/DashboardLayout";
 import DashboardPage from "./pages/dashboard/DashboardPage";
 
+import TicketListPage from "./pages/tickets/TicketListPage";
+
 const PublicOnlyRoute = () => {
   const { user, loading } = useAuth();
 
@@ -48,6 +50,11 @@ function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/tickets" element={<TicketListPage />} />
+          <Route
+            path="/tickets/assigned"
+            element={<TicketListPage assignedOnly />}
+          />
         </Route>
       </Route>
 
