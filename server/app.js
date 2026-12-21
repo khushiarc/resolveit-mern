@@ -9,25 +9,9 @@ const ticketRoutes = require("./routes/ticketRoutes");
 
 const app = express();
 
-const allowedOrigins = [
-  "https://resolveit-mern.vercel.app",
-];
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (
-        !origin ||
-        allowedOrigins.includes(origin) ||
-        /^https:\/\/resolveit-mern-[a-z0-9-]+-khushiarcs-projects\.vercel\.app$/.test(origin)
-      ) {
-        return callback(null, true);
-      }
 
-      return callback(new Error("Not allowed by CORS"));
-    },
-  })
-);
+
 
 // Middleware
 app.use(
