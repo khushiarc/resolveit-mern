@@ -395,7 +395,7 @@ Database: MongoDB Atlas
 - Analytics and reporting dashboard.
 - Improved automated test coverage.
 
-## 12. Author
+## 12. Author - Khushi Halijole
 
 **Project:** ResolveIT – Customer Support Ticket Management System
 
