@@ -1,4 +1,4 @@
-#KHUSHI HALIJOLE
+# KHUSHI HALIJOLE
 # ResolveIT – Customer Support Ticket Management System
 
 ## 1. Project Overview
