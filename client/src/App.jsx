@@ -14,6 +14,8 @@ import TicketListPage from "./pages/tickets/TicketListPage";
 import CreateTicketPage from "./pages/tickets/CreateTicketPage";
 import TicketDetailsPage from "./pages/tickets/TicketDetailsPage";
 
+import EditTicketPage from "./pages/tickets/EditTicketPage";
+
 const PublicOnlyRoute = () => {
   const { user, loading } = useAuth();
 
@@ -60,6 +62,7 @@ function App() {
           />
           <Route path="/tickets/new" element={<CreateTicketPage />} />
           <Route path="/tickets/:id" element={<TicketDetailsPage />} />
+          <Route path="/tickets/:id/edit" element={<EditTicketPage />} />
         </Route>
       </Route>
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   MessageSquare,
@@ -8,6 +8,8 @@ import {
   Clock3,
   User,
   AlertCircle,
+  Trash2,
+  Pencil,
 } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
@@ -50,6 +52,7 @@ const getInitials = (name = "") =>
 function TicketDetailsPage() {
   const { id } = useParams();
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   const [ticket, setTicket] = useState(null);
   const [comments, setComments] = useState([]);
@@ -63,6 +66,36 @@ function TicketDetailsPage() {
   const [successMessage, setSuccessMessage] = useState("");
 
   const isAgent = user?.role === "agent";
+
+  const isTicketOwner =
+    String(user?._id || user?.id || "") ===
+    String(ticket?.createdBy?._id || ticket?.createdBy || "");
+
+  const handleDeleteTicket = async () => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this ticket? This action cannot be undone.",
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setActionError("");
+      setSuccessMessage("");
+
+      await api.delete(`/tickets/${id}`);
+
+      navigate("/tickets", {
+        replace: true,
+        state: {
+          successMessage: "Ticket deleted successfully.",
+        },
+      });
+    } catch (err) {
+      setActionError(
+        err.response?.data?.message || "Failed to delete the ticket.",
+      );
+    }
+  };
 
   const loadTicketDetails = useCallback(async () => {
     try {
@@ -115,10 +148,10 @@ function TicketDetailsPage() {
       });
 
       setComments((previous) => [...previous, response.data.comment]);
+
       setCommentText("");
       setSuccessMessage("Comment added successfully.");
 
-      // Refresh ticket to include the new activity entry.
       const ticketResponse = await api.get(`/tickets/${id}`);
       setTicket(ticketResponse.data.ticket);
     } catch (err) {
@@ -201,15 +234,42 @@ function TicketDetailsPage() {
           <p className="ticket-reference">
             TICKET #{ticket._id.slice(-6).toUpperCase()}
           </p>
+
           <h1>{ticket.title}</h1>
+
           <p className="ticket-created-date">
             Created on {formatDate(ticket.createdAt)}
           </p>
         </div>
 
-        <span className={`ticket-status-badge status-${ticket.status}`}>
-          {statusLabels[ticket.status] || ticket.status}
-        </span>
+        <div className="ticket-heading-actions">
+          <span className={`ticket-status-badge status-${ticket.status}`}>
+            {statusLabels[ticket.status] || ticket.status}
+          </span>
+
+          {(isAgent || (isTicketOwner && ticket.status === "open")) && (
+            <Link
+              to={`/tickets/${id}/edit`}
+              className="ticket-edit-button"
+              title="Edit Ticket"
+            >
+              <Pencil size={17} />
+              <span>Edit Ticket</span>
+            </Link>
+          )}
+
+          {!isAgent && isTicketOwner && ticket.status === "open" && (
+            <button
+              type="button"
+              className="ticket-delete-button"
+              onClick={handleDeleteTicket}
+              title="Delete Ticket"
+            >
+              <Trash2 size={17} />
+              <span>Delete</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {actionError && (
@@ -275,6 +335,7 @@ function TicketDetailsPage() {
                         <p className="ticket-activity-action">
                           {activity.action}
                         </p>
+
                         <p className="ticket-activity-meta">
                           {activity.performedBy?.name || "A user"} ·{" "}
                           {formatDate(activity.timestamp)}
