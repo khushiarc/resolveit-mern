@@ -31,6 +31,8 @@ app.use(
     },
   })
 );
+//parse json body requests
+app.use(express.json());
 
 // Root endpoint
 app.get("/", (req, res) => {
